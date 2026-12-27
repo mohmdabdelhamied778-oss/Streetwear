@@ -1,0 +1,309 @@
+/* Universal reset & base styling */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 20px;
+  background-color: #eef1f5;
+  color: #1f2933;
+}
+
+/* Header & Text Shadow */
+header {
+  background: linear-gradient(135deg, #0b1f3a, #1d3557);
+  color: white;
+  padding: 22px;
+  text-align: center;
+  border-radius: 12px;
+  box-shadow: 0 6px 16px rgba(11, 31, 58, 0.25);
+  margin-bottom: 22px;
+}
+
+header h1 {
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.65);
+}
+
+.tagline {
+  margin: 6px 0 14px;
+  font-style: italic;
+  color: #dce7f7;
+}
+
+/* LVHA Link Order */
+a:link {
+  color: #7cc4ff;
+  text-decoration: none;
+}
+
+a:visited {
+  color: #d0b3ff;
+}
+
+a:hover {
+  color: #7dffb3;
+  text-decoration: underline;
+}
+
+a:active {
+  color: #ff5c5c;
+}
+
+header nav a {
+  margin: 0 14px;
+  font-weight: bold;
+}
+
+/* Wider container so 3 cards per row breathe comfortably */
+main {
+  max-width: 1140px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+section, aside {
+  background-color: white;
+  padding: 22px;
+  margin-bottom: 22px;
+  border: 1px solid #d5dce4;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+/* 3 Product Cards per row using inline-block */
+#products {
+  font-size: 0;
+}
+
+#products h2 {
+  font-size: 24px;
+  margin: 0 0 18px;
+  color: #0b1f3a;
+}
+
+.product-card {
+  display: inline-block;
+  vertical-align: top;
+  width: 31.33%;
+  margin: 0 1% 18px;
+  padding: 14px;
+  font-size: 14px;
+  background-color: #ffffff;
+  border: 1.5px solid #2b3a4a;
+  border-radius: 10px;
+  box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.08);
+}
+
+/* RGBA background transparency without fading text */
+.rgba-demo {
+  background-color: rgba(11, 31, 58, 0.06);
+}
+
+/* Hoodie Images & Sale Badge */
+.hoodie-figure {
+  margin: 0 0 10px;
+  text-align: center;
+}
+
+.img-box {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 210px;
+  overflow: hidden;
+  border-radius: 8px;
+  background-color: #f3f4f6;
+}
+
+.img-box img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  cursor: pointer;
+  transition: transform 0.25s ease;
+}
+
+.img-box img:hover {
+  transform: scale(1.12);
+}
+
+/* CSS-only image magnification on focus */
+.img-box img:focus {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: auto;
+  height: auto;
+  max-width: 85vw;
+  max-height: 85vh;
+  transform: translate(-50%, -50%);
+  z-index: 999;
+  border: 4px solid white;
+  border-radius: 10px;
+  box-shadow: 0 0 0 100vmax rgba(0, 0, 0, 0.82);
+  outline: none;
+}
+
+.sale-tag {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 5;
+  background-color: #d90429;
+  color: white;
+  font-size: 12px;
+  font-weight: bold;
+  padding: 3px 8px;
+  border-radius: 5px;
+}
+
+.sale-tag del {
+  color: #ffd6dc;
+  margin-right: 4px;
+}
+
+figcaption {
+  font-weight: bold;
+  margin-top: 9px;
+  line-height: 1.4;
+}
+
+/* Discount styling (<del> & <ins> + ::after) */
+.old-price {
+  color: #6b7280;
+  text-decoration: line-through;
+  margin-right: 5px;
+  font-weight: normal;
+}
+
+.new-price {
+  color: #0b1f3a;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.new-price::after {
+  content: " (SALE)";
+  color: #d90429;
+  font-size: 0.85em;
+}
+
+/* Pseudo-element ::after */
+.note {
+  margin: 8px 0;
+  font-size: 13px;
+  color: #374151;
+}
+
+.note::after {
+  content: " - NEW";
+  color: #d90429;
+  font-weight: bold;
+}
+
+/* Pseudo-element ::marker */
+.features {
+  margin: 8px 0 0;
+  padding-left: 24px;
+  font-size: 13px;
+}
+
+.features li {
+  margin-bottom: 4px;
+}
+
+.features li::marker {
+  color: #1d3557;
+  content: ">> ";
+  font-weight: bold;
+}
+
+/* Overflow demo */
+.care-box {
+  width: 100%;
+  height: 72px;
+  padding: 10px 12px;
+  border: 1px solid #9ca3af;
+  border-radius: 6px;
+  background-color: #f9fafb;
+  overflow: auto;
+}
+
+/* Table styling */
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th {
+  background-color: #0b1f3a;
+  color: white;
+  border: 2px solid #0b1f3a;
+  padding: 10px 14px;
+  text-align: left;
+}
+
+td {
+  background-color: white;
+  color: #1f2933;
+  border: 1px solid #cbd5e1;
+  padding: 10px 14px;
+}
+
+/* Form styling & :focus */
+.field {
+  margin-bottom: 12px;
+}
+
+label {
+  display: inline-block;
+  width: 155px;
+  font-weight: bold;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="number"],
+input[list],
+select,
+textarea {
+  padding: 7px 10px;
+  border: 1px solid #94a3b8;
+  border-radius: 5px;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border: 2px solid #0b1f3a;
+  background-color: #fff9c4;
+  outline: none;
+}
+
+input[type="submit"],
+input[type="reset"] {
+  padding: 9px 18px;
+  margin-right: 8px;
+  background-color: #0b1f3a;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+input[type="reset"] {
+  background-color: #64748b;
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 12px;
+  color: #475569;
+}
